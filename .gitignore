@@ -4,7 +4,7 @@
 **/build/
 xcuserdata
 !src/**/build/
-local.properties
+frontend/local.properties
 .idea
 .DS_Store
 captures
@@ -17,3 +17,4 @@ captures
 !*.xcworkspace/contents.xcworkspacedata
 **/xcshareddata/WorkspaceSettings.xcsettings
 node_modules/
+**/target/
