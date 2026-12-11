@@ -1,0 +1,24 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+    import: "optional:application-dev-local.yml"
+  datasource:
+    url: jdbc:postgresql://postgres:5432/planazum_db
+    username: planazum_user
+    password: password123
+  sql:
+    init:
+      mode: never
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    defer-datasource-initialization: true
+springdoc:
+  swagger-ui:
+    path: /documentation
+    operations-sorter: method
+gamevault:
+  jwt:
+    expiration-minutes: 60

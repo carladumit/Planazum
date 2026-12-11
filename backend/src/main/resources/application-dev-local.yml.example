@@ -1,0 +1,5 @@
+planazum:
+  admin:
+    password: your-own-password
+  jwt:
+    secret: your-own-secret
