@@ -33,7 +33,7 @@ public class Registration {
     private String guestEmail;
 
     @Column(nullable = false)
-    private LocalDateTime inscriptionDate;
+    private LocalDateTime registrationDate;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -41,6 +41,6 @@ public class Registration {
 
     @PrePersist
     void onCreate() {
-        if (inscriptionDate == null) inscriptionDate = LocalDateTime.now();
+        if (registrationDate == null) registrationDate = LocalDateTime.now();
     }
 }

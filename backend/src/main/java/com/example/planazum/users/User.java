@@ -1,13 +1,16 @@
 package com.example.planazum.users;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
+import com.example.planazum.events.Registration;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
 @Entity
-@Table(name = "users")
+@Table(name = "user")
 @Getter
 @Setter
 public class User {
@@ -20,7 +23,7 @@ public class User {
     private String email;
 
     @Column(nullable = false)
-    private String password;      // hasheada (o firebaseUid si usamos Firebase)
+    private String password;
 
     @Column(nullable = false, unique = true)
     private String username;
@@ -39,4 +42,7 @@ public class User {
 
     @Column(nullable = false)
     private boolean enabled = true;   // false = cuenta suspendida
+
+    @OneToMany(mappedBy = "user")
+    private List<Registration> registrations = new ArrayList<>();
 }

@@ -2,6 +2,8 @@ package com.example.planazum.events;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.example.planazum.users.User;
 import jakarta.persistence.*;
@@ -43,9 +45,8 @@ public class Event {
 
     private boolean requiresApproval = false;   // opcional: aceptar/rechazar solicitudes
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "host_id", nullable = false)
-    private User host;
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL)
+    private List<Registration> registrations = new ArrayList<>();
 
-    // pendiente: Location
+    // TODO: Location
 }
