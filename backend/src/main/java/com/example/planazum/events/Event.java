@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.example.planazum.location.Location;
 import com.example.planazum.users.User;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -45,8 +46,9 @@ public class Event {
 
     private boolean requiresApproval = false;   // opcional: aceptar/rechazar solicitudes
 
-    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "event")
     private List<Registration> registrations = new ArrayList<>();
 
-    // TODO: Location
+    @Embedded
+    private Location location;
 }
