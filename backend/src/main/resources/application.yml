@@ -1,6 +1,8 @@
 spring:
   application:
     name: planazum
+  profiles:
+    default: dev
 management:
   endpoint:
     health:

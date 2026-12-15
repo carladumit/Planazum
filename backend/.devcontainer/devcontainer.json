@@ -2,7 +2,7 @@
   "name": "Planazum Dev Container",
   "dockerComposeFile": "docker-compose.yml",
   "service": "app",
-  "workspaceFolder": "/workspace",
+  "workspaceFolder": "/workspace/backend",
   "forwardPorts": [8080, 5432],
   "features": {
     "ghcr.io/devcontainers/features/java:1": {
@@ -13,8 +13,18 @@
     "ghcr.io/devcontainers/features/python:1": {}
   },
   "customizations": {
-    "vscode": {
-      "extensions": ["vscjava.vscode-java-pack", "vmware.vscode-boot-dev-pack"]
+  "vscode": {
+    "extensions": ["vscjava.vscode-java-pack", "vmware.vscode-boot-dev-pack"],
+    "settings": {
+      "java.jdt.ls.java.home": "/usr/local/sdkman/candidates/java/current",
+      "java.configuration.runtimes": [
+        {
+          "name": "JavaSE-21",
+          "path": "/usr/local/sdkman/candidates/java/current",
+          "default": true
+        }
+      ]
     }
   }
+}
 }
