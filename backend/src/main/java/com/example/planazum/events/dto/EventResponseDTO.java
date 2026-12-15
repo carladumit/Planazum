@@ -1,6 +1,7 @@
 package com.example.planazum.events.dto;
 
 import com.example.planazum.events.Tag;
+import com.example.planazum.location.dto.LocationDTO;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -15,6 +16,7 @@ public record EventResponseDTO(
         Tag tag,
         String imageUrl,
         int capacity,
-        boolean requiresApproval
+        boolean requiresApproval,
+        LocationDTO location
 ) {
 }

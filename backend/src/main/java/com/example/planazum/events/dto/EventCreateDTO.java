@@ -1,37 +1,42 @@
 package com.example.planazum.events.dto;
 
 import com.example.planazum.events.Tag;
+import com.example.planazum.location.dto.LocationDTO;
 import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public record EventCreateDTO(
-        @NotBlank(message = "Title cannot be blank")
+        @NotBlank(message = "El campo título no puede estar vacío")
+        @Size(max = 255)
         String title,
 
-        @NotBlank(message = "Start cannot be blank")
-        @FutureOrPresent(message = "Date cannot be in the past")
+        @NotBlank(message = "El campo fecha no puede estar vacío")
+        @FutureOrPresent(message = "La fecha tiene que se posterior a hoy")
         LocalDateTime startTime,
 
-        @FutureOrPresent(message = "Date cannot be in the past")
+        @FutureOrPresent(message = "La fecha tiene que se posterior a hoy")
         LocalDateTime endTime,
 
-        @Size(max = 200, message = "Description must me 2000 characters or less")
+        @Size(max = 2000, message = "El campo descripción solo admite 2000 carácteres")
         String description,
 
-        @PositiveOrZero(message = "Price must be a positive number")
+        @PositiveOrZero(message = "El precio debe ser un número positivo")
         BigDecimal price,
 
-        @NotNull(message = "Tag is required")
+        @NotNull(message = "La etiqueta es obligatoria")
         Tag tag,
 
         String imageUrl,
 
-        @NotBlank(message = "Capacity cannot be blank")
-        @Positive(message = "Capacity must be a positive number")
+        @NotBlank(message = "El campo capacidad no puede estar vacío")
+        @Positive(message = "La capacidad debe ser un número positivo")
+        @Min(1)
         int capacity,
 
-        boolean requiresApproval
+        boolean requiresApproval,
+
+        LocationDTO location
 ) {
 }
