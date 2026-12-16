@@ -19,3 +19,5 @@ captures
 node_modules/
 **/target/
 .vscode/launch.json
+backend/.devcontainer/devcontainer.json
+backend/.devcontainer/docker-compose.yml
