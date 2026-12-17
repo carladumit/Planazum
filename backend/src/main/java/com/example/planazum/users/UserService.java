@@ -1,5 +1,7 @@
 package com.example.planazum.users;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -39,16 +41,39 @@ public class UserService {
 
     @Transactional
     public UserResponseDTO create(UserCreateDTO dto){
-            User user = new User();
-            user.setEmail(dto.email());
-            user.setPassword(passwordEncoder.encode(dto.password()));
-            user.setRole(Role.USER);
-            user.setUsername(dto.username());
-            user.setName(dto.name());
-            user.setSurname(dto.surname());
-            user.setBirthdate(dto.birthdate());
-            User savedUser = userRepository.save(user);
-            return mapToDTO(savedUser);
+        User user = new User();
+        user.setEmail(dto.email());
+        user.setPassword(passwordEncoder.encode(dto.password()));
+        user.setRole(Role.USER);
+        user.setUsername(dto.username());
+        user.setName(dto.name());
+        user.setSurname(dto.surname());
+        user.setBirthdate(dto.birthdate());
+        User savedUser = userRepository.save(user);
+        return mapToDTO(savedUser);
+    }
+
+    @Transactional
+    public UserResponseDTO update(Long id, UserCreateDTO dto){
+        User user = userRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No se ha encontrado el ID" + id + "en la base de datos"));
+        user.setEmail(dto.email());
+        user.setPassword(passwordEncoder.encode(dto.password()));
+        user.setRole(Role.USER);
+        user.setUsername(dto.username());
+        user.setName(dto.name());
+        user.setSurname(dto.surname());
+        user.setBirthdate(dto.birthdate());
+        User savedUser = userRepository.save(user);
+        return mapToDTO(savedUser);
+    }
+
+    @Transactional(readOnly = true)
+    public List<UserResponseDTO> findAll(){
+        return userRepository.findAll().stream()
+            .map(this::mapToDTO)
+            .toList();
+
     }
 
 

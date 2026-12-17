@@ -1,5 +1,7 @@
 package com.example.planazum.users;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -22,6 +24,12 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+
 
 @RestController
 @RequestMapping("/api/users")
@@ -63,5 +71,26 @@ public class UserController {
         return ResponseEntity.ok(new LoginResponseDTO(token, "Bearer", jwtService.getExpiresInSeconds()));
         
     }
+
+    @Operation(summary = "Actualizar datos de un usuario registrado")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "Usuario actualizado correctamente"),
+        @ApiResponse(responseCode = "400", description = "El cuerpo de la petición no supera las validaciones"),
+        @ApiResponse(responseCode = "404", description = "No existe ningún usuario con ese id")
+    })
+    @PutMapping("/{id}")
+    public ResponseEntity<UserResponseDTO> update(@PathVariable Long id,@Valid @RequestBody UserCreateDTO dto) {
+        return ResponseEntity.ok(userService.update(id, dto));
+    }
+
+    @Operation(summary = "Listar todos los usuarios registrados")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = " Lista de usuarios")
+    })
+    @GetMapping
+    public ResponseEntity<List<UserResponseDTO>> getAll(){
+        return ResponseEntity.ok(userService.findAll());
+    }
+    
 
 }
