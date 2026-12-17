@@ -65,7 +65,7 @@ public class UserController {
     @PostMapping("/login")
     public ResponseEntity<LoginResponseDTO> login (@Valid @RequestBody LoginRequestDTO dto){
         Authentication authentication = authenticationManager.authenticate(
-            new UsernamePasswordAuthenticationToken(dto.email(), dto.password())
+            new UsernamePasswordAuthenticationToken(dto.username(), dto.password())
         );
         String token = jwtService.generateToken(authentication);
         return ResponseEntity.ok(new LoginResponseDTO(token, "Bearer", jwtService.getExpiresInSeconds()));
