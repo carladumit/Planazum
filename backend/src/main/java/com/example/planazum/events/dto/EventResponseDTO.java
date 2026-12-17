@@ -13,10 +13,10 @@ public record EventResponseDTO(
         LocalDateTime endTime,
         String description,
         BigDecimal price,
+        LocationDTO location,
         Tag tag,
         String imageUrl,
         int capacity,
-        boolean requiresApproval,
-        LocationDTO location
+        boolean requiresApproval
 ) {
 }
