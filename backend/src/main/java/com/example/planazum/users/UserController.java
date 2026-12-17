@@ -26,6 +26,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -85,12 +86,48 @@ public class UserController {
 
     @Operation(summary = "Listar todos los usuarios registrados")
     @ApiResponses({
-        @ApiResponse(responseCode = "200", description = " Lista de usuarios")
+        @ApiResponse(responseCode = "200", description = "Lista de usuarios")
     })
     @GetMapping
     public ResponseEntity<List<UserResponseDTO>> getAll(){
         return ResponseEntity.ok(userService.findAll());
     }
+
+    @Operation(summary = "Eliminar un usuario")
+    @ApiResponses({
+        @ApiResponse(responseCode = "204", description = "Usuario eliminado"),
+        @ApiResponse(responseCode = "404", description = "No existe ningún usuario con ese id")
+    })
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id){
+        userService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Desactivar un usuario")
+    @ApiResponses({
+        @ApiResponse(responseCode = "204", description = "Usuario desactivado"),
+        @ApiResponse(responseCode = "404", description = "No existe ningún usuario con ese id")
+    })
+    @PostMapping("/{id}/disable")
+    public ResponseEntity<Void> disable(@PathVariable Long id){
+        userService.disable(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Reactivar un usuario")
+    @ApiResponses({
+        @ApiResponse(responseCode = "204", description = "Usuario reactivado"),
+        @ApiResponse(responseCode = "404", description = "No existe ningún usuario con ese id")
+    })
+    @PostMapping("/{id}/enable")
+    public ResponseEntity<Void> enable(@PathVariable Long id){
+        userService.enable(id);
+        return ResponseEntity.noContent().build();
+    }
+
     
+ 
+   
 
 }

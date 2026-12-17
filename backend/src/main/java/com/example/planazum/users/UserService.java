@@ -76,6 +76,27 @@ public class UserService {
 
     }
 
+    @Transactional
+    public void delete(Long id){
+        User user = userRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No se ha encontrado el ID " + id + " en la base de datos"));
+        userRepository.delete(user);
+    }
+
+    @Transactional
+    public void disable(Long id){
+        User user = userRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No se ha encontrado el ID " + id + " en la base de datos"));
+        user.setEnabled(false);
+    }
+
+        @Transactional
+    public void enable(Long id){
+        User user = userRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No se ha encontrado el ID " + id + " en la base de datos"));
+        user.setEnabled(true);
+    }
+
 
 
 
