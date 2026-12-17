@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.example.planazum.location.Location;
-import com.example.planazum.users.User;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -29,11 +28,14 @@ public class Event {
 
     private LocalDateTime endTime;
 
-    @Column(length = 2000)
+    @Column(length = 4000)
     private String description;
 
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price = BigDecimal.ZERO;
+
+    @Embedded
+    private Location location;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -44,11 +46,8 @@ public class Event {
     @Column(nullable = false)
     private int capacity;
 
-    private boolean requiresApproval = false;   // opcional: aceptar/rechazar solicitudes
+    private boolean requiresApproval = false;
 
     @OneToMany(mappedBy = "event")
     private List<Registration> registrations = new ArrayList<>();
-
-    @Embedded
-    private Location location;
 }
